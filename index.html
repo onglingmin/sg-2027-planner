@@ -55,4 +55,831 @@
       box-shadow: var(--shadow);
       padding: 10px 14px;
       display: flex;
-      align-items: center
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .header-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1rem, 3.8vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--white);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .pill-green {
+      background: var(--green);
+    }
+
+    .label-long {
+      display: none;
+    }
+
+    @media (min-width: 560px) {
+      .label-short {
+        display: none;
+      }
+      .label-long {
+        display: inline;
+      }
+      .pill {
+        font-size: 0.78rem;
+        padding: 5px 11px;
+      }
+    }
+
+    /* Single-line Pink Countdown Bar */
+    .countdown-bar {
+      background: var(--pink);
+      color: var(--white);
+      border: var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .countdown-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .badge-dark {
+      background: var(--ink);
+      color: var(--yellow);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .countdown-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.1rem, 4vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .countdown-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      justify-content: flex-end;
+    }
+
+    .next-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .next-date {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      flex-shrink: 0;
+    }
+
+    .type-pill {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Tab Switcher */
+    .mobile-tabs {
+      display: flex;
+      background: var(--white);
+      border: var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (min-width: 760px) {
+      .mobile-tabs {
+        display: none;
+      }
+      .main-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 16px;
+      }
+      .panel.hidden-mobile {
+        display: flex !important;
+      }
+    }
+
+    .panel {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel.hidden-mobile {
+      display: none;
+    }
+
+    .panel-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* Filters */
+    .filter-bar {
+      display: inline-flex;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      align-self: flex-start;
+      background: var(--white);
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* Timeline List */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .event-row.is-leave {
+      background: #e9ffef;
+    }
+
+    .event-row.is-past {
+      opacity: 0.55;
+    }
+
+    .event-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .event-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .event-meta {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #444;
+    }
+
+    .event-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .event-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--yellow);
+    }
+
+    .icon-btn.delete:hover {
+      background: #ffccd8;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      font-size: 0.86rem;
+      color: #555;
+      border: 2px dashed #999;
+      border-radius: 12px;
+    }
+
+    /* Form */
+    .leave-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .field input {
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 0 11px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 420px) {
+      .date-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .calc-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--yellow);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 44px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--green);
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      height: 44px;
+      padding: 0 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .saved-leaves-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 2.5px solid var(--ink);
+      padding-top: 10px;
+    }
+
+    .sub-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Single-line Yellow Header -->
+    <header class="header-card">
+      <div class="header-title">SG 2027 Planner</div>
+      <div class="header-pills">
+        <span class="pill" id="phSummaryPill">
+          <span class="label-short">11 PH + 4</span>
+          <span class="label-long">11 PH + 4 In-Lieu</span>
+        </span>
+        <span class="pill pill-green" id="leaveSummaryPill">0d Leave</span>
+      </div>
+    </header>
+
+    <!-- Single-line Pink Countdown Bar -->
+    <section class="countdown-bar" aria-live="polite">
+      <div class="countdown-left">
+        <span class="badge-dark">Next Break</span>
+        <span class="countdown-num" id="countdownDays">--d</span>
+      </div>
+      <div class="countdown-right">
+        <span class="next-name" id="nextEventName">Loading...</span>
+        <span class="next-date" id="nextEventDate"></span>
+        <span class="type-pill" id="nextEventType">PH</span>
+      </div>
+    </section>
+
+    <!-- Mobile Tab Switcher -->
+    <nav class="mobile-tabs" aria-label="View switcher">
+      <button type="button" class="tab-btn active" id="tabTimeline">Timeline</button>
+      <button type="button" class="tab-btn" id="tabForm">Add / Edit Leave</button>
+    </nav>
+
+    <!-- Main Two-Column / Tabbed Content -->
+    <main class="main-grid">
+      <!-- Timeline Panel -->
+      <section class="panel" id="panelTimeline">
+        <h2 class="panel-title">2027 Timeline</h2>
+        <div class="filter-bar" role="group" aria-label="Filter timeline">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="ph">Public Holidays</button>
+          <button type="button" class="filter-btn" data-filter="leave">My Leave</button>
+        </div>
+        <div class="timeline-list" id="timelineList"></div>
+      </section>
+
+      <!-- Add / Edit Leave Panel -->
+      <section class="panel hidden-mobile" id="panelForm">
+        <h2 class="panel-title" id="formTitle">Add Leave Plan</h2>
+        <form class="leave-form" id="leaveForm">
+          <div class="field">
+            <label for="leaveName">Label (optional)</label>
+            <input type="text" id="leaveName" placeholder="e.g. Kansai Trip" maxlength="50" />
+          </div>
+          <div class="date-row">
+            <div class="field">
+              <label for="leaveFrom">From</label>
+              <input type="date" id="leaveFrom" min="2027-01-01" max="2027-12-31" required />
+            </div>
+            <div class="field">
+              <label for="leaveTo">To</label>
+              <input type="date" id="leaveTo" min="2027-01-01" max="2027-12-31" required />
+            </div>
+          </div>
+          <div class="calc-preview">
+            <span>Working days used</span>
+            <span id="calcWorkingDays">0 days</span>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submitBtn">Save Leave</button>
+            <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;">Cancel</button>
+          </div>
+        </form>
+
+        <div class="saved-leaves-wrap">
+          <div class="sub-title">My Saved Leave</div>
+          <div class="timeline-list" id="savedLeavesList" style="max-height: 240px;"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sg_2027_leaves_v1';
+
+    // 11 gazetted 2027 Singapore Public Holidays + Monday 8 Feb in-lieu for CNY Day 2 (Sun)
+    const SG_2027_PH = [
+      { id: 'ph-nyd', name: "New Year's Day", date: '2027-01-01', isGazetted: true },
+      { id: 'ph-cny1', name: 'Chinese New Year Day 1', date: '2027-02-06', isGazetted: true },
+      { id: 'ph-cny2', name: 'Chinese New Year Day 2', date: '2027-02-07', isGazetted: true },
+      { id: 'ph-cny-lieu', name: 'CNY Holiday In-Lieu', date: '2027-02-08', isGazetted: false },
+      { id: 'ph-hrp', name: 'Hari Raya Puasa', date: '2027-03-10', isGazetted: true },
+      { id: 'ph-gf', name: 'Good Friday', date: '2027-03-26', isGazetted: true },
+      { id: 'ph-lab', name: 'Labour Day', date: '2027-05-01', isGazetted: true },
+      { id: 'ph-hrh', name: 'Hari Raya Haji', date: '2027-05-17', isGazetted: true },
+      { id: 'ph-vesak', name: 'Vesak Day', date: '2027-05-20', isGazetted: true },
+      { id: 'ph-nd', name: 'National Day', date: '2027-08-09', isGazetted: true },
+      { id: 'ph-deep', name: 'Deepavali', date: '2027-10-29', isGazetted: true },
+      { id: 'ph-xmas', name: 'Christmas Day', date: '2027-12-25', isGazetted: true }
+    ];
+
+    const PH_DATE_SET = new Set(SG_2027_PH.map(h => h.date));
+    let currentFilter = 'all';
+    let editingId = null;
+
+    function parseISO(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function toISO(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatShortDate(str) {
+      const d = parseISO(str);
+      return d.toLocaleDateString('en-SG', { day: 'numeric', month: 'short' });
+    }
+
+    function formatDayDate(str) {
+      const d = parseISO(str);
+      return d.toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short' });
+    }
+
+    function countWorkingDaysBetween(startStr, endStr, inclusive = true) {
+      if (!startStr || !endStr) return 0;
+      const start = parseISO(startStr);
+      const end = parseISO(endStr);
+      if (end < start) return 0;
+      let count = 0;
+      const cur = new Date(start);
+      if (!inclusive) cur.setDate(cur.getDate() + 1);
+      while (inclusive ? cur <= end : cur < end) {
+        const dow = cur.getDay();
+        const iso = toISO(cur);
+        if (dow !== 0 && dow !== 6 && !PH_DATE_SET.has(iso)) {
+          count++;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return count;
+    }
+
+    function loadLeaves() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLeaves(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {
+        // Ignore storage restrictions inside sandboxed iframes
+      }
+    }
+
+    function getAllEvents(leaves) {
+      const phEvents = SG_2027_PH.map(ph => ({
+        id: ph.id,
+        kind: 'ph',
+        name: ph.name,
+        start: ph.date,
+        end: ph.date,
+        days: 1
+      }));
+      const leaveEvents = leaves.map(lv => ({
+        id: lv.id,
+        kind: 'leave',
+        name: lv.name || 'Personal Leave',
+        start: lv.from,
+        end: lv.to,
+        days: countWorkingDaysBetween(lv.from, lv.to, true)
+      }));
+      return [...phEvents, ...leaveEvents].sort((a, b) => a.start.localeCompare(b.start));
+    }
+
+    function renderSummary(leaves) {
+      const gazettedCount = SG_2027_PH.filter(h => h.isGazetted).length;
+      const inLieuCount = SG_2027_PH.filter(h => {
+        if (!h.isGazetted) return false;
+        const dow = parseISO(h.date).getDay();
+        return dow === 0 || dow === 6; // Sunday or Saturday
+      }).length;
+
+      const phPill = document.getElementById('phSummaryPill');
+      phPill.innerHTML = `
+        <span class="label-short">${gazettedCount} PH + ${inLieuCount}</span>
+        <span class="label-long">${gazettedCount} PH + ${inLieuCount} In-Lieu</span>
+      `;
+
+      const totalLeaveDays = leaves.reduce((sum, lv) => sum + countWorkingDaysBetween(lv.from, lv.to, true), 0);
+      document.getElementById('leaveSummaryPill').textContent = `${totalLeaveDays}d Leave`;
+
+      // Countdown anchored to today (or Jan 1, 2027 window if before 2027)
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const todayISO = toISO(today);
+
+      const allEvents = getAllEvents(leaves);
+      const next = allEvents.find(ev => ev.end >= todayISO);
+
+      const cdDaysEl = document.getElementById('countdownDays');
+      const nextNameEl = document.getElementById('nextEventName');
+      const nextDateEl = document.getElementById('nextEventDate');
+      const nextTypeEl = document.getElementById('nextEventType');
+
+      if (!next) {
+        cdDaysEl.textContent = '0d';
+        nextNameEl.textContent = 'No upcoming breaks';
+        nextDateEl.textContent = '';
+        nextTypeEl.style.display = 'none';
+        return;
+      }
+
+      const targetStart = next.start < todayISO ? todayISO : next.start;
+      const wd = targetStart <= todayISO ? 0 : countWorkingDaysBetween(todayISO, targetStart, false);
+      cdDaysEl.textContent = `${wd}d`;
+      nextNameEl.textContent = next.name;
+      nextDateEl.textContent = formatShortDate(next.start);
+      nextTypeEl.style.display = 'inline-block';
+      nextTypeEl.textContent = next.kind === 'ph' ? 'PH' : 'LEAVE';
+    }
+
+    function renderTimeline(leaves) {
+      const container = document.getElementById('timelineList');
+      const now = new Date();
+      const todayISO = toISO(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+
+      let events = getAllEvents(leaves);
+      if (currentFilter === 'ph') events = events.filter(e => e.kind === 'ph');
+      if (currentFilter === 'leave') events = events.filter(e => e.kind === 'leave');
+
+      if (events.length === 0) {
+        container.innerHTML = `<div class="empty-state">No entries yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = events.map(ev => {
+        const isPast = ev.end < todayISO;
+        const dateLabel = ev.start === ev.end
+          ? formatDayDate(ev.start)
+          : `${formatShortDate(ev.start)} – ${formatShortDate(ev.end)}`;
+        const meta = ev.kind === 'leave' ? `${ev.days} working day${ev.days === 1 ? '' : 's'}` : '';
+        return `
+          <div class="event-row ${ev.kind === 'leave' ? 'is-leave' : ''} ${isPast ? 'is-past' : ''}">
+            <div class="event-main">
+              <div class="event-name">${escapeHtml(ev.name)}</div>
+              ${meta ? `<div class="event-meta">${meta}</div>` : ''}
+            </div>
+            <div class="event-right">
+              <span class="event-date">${dateLabel}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSavedLeaves(leaves) {
+      const container = document.getElementById('savedLeavesList');
+      if (leaves.length === 0) {
+        container.innerHTML = `<div class="empty-state">No leave plans added yet.</div>`;
+        return;
+      }
+      const sorted = [...leaves].sort((a, b) => a.from.localeCompare(b.from));
+      container.innerHTML = sorted.map(lv => {
+        const days = countWorkingDaysBetween(lv.from, lv.to, true);
+        const range = lv.from === lv.to
+          ? formatShortDate(lv.from)
+          : `${formatShortDate(lv.from)} – ${formatShortDate(lv.to)}`;
+        return `
+          <div class="event-row is-leave">
+            <div class="event-main">
+              <div class="event-name">${escapeHtml(lv.name || 'Personal Leave')}</div>
+              <div class="event-meta">${range} · ${days} working day${days === 1 ? '' : 's'}</div>
+            </div>
+            <div class="event-right">
+              <button type="button" class="icon-btn" onclick="startEdit('${lv.id}')">Edit</button>
+              <button type="button" class="icon-btn delete" onclick="deleteLeave('${lv.id}')">Del</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateCalcPreview() {
+      const fromVal = document.getElementById('leaveFrom').value;
+      const toVal = document.getElementById('leaveTo').value;
+      const days = countWorkingDaysBetween(fromVal, toVal, true);
+      document.getElementById('calcWorkingDays').textContent = `${days} day${days === 1 ? '' : 's'}`;
+    }
+
+    function refreshAll() {
+      const leaves = loadLeaves();
+      renderSummary(leaves);
+      renderTimeline(leaves);
+      renderSavedLeaves(leaves);
+    }
+
+    window.startEdit = function(id) {
+      const lv = loadLeaves().find(item => item.id === id);
+      if (!lv) return;
+      editingId = id;
+      document.getElementById('leaveName').value = lv.name || '';
+      document.getElementById('leaveFrom').value = lv.from;
+      document.getElementById('leaveTo').value = lv.to;
+      document.getElementById('formTitle').textContent = 'Edit Leave Plan';
+      document.getElementById('submitBtn').textContent = 'Update Leave';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      updateCalcPreview();
+      switchMobileTab('form');
+    };
+
+    window.deleteLeave = function(id) {
+      const next = loadLeaves().filter(item => item.id !== id);
+      saveLeaves(next);
+      if (editingId === id) resetForm();
+      refreshAll();
+    };
+
+    function resetForm() {
+      editingId = null;
+      document.getElementById('leaveForm').reset();
+      document.getElementById('formTitle').textContent = 'Add Leave Plan';
+      document.getElementById('submitBtn').textContent = 'Save Leave';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('calcWorkingDays').textContent = '0 days';
+    }
+
+    function switchMobileTab(tab) {
+      const isTimeline = tab === 'timeline';
+      document.getElementById('tabTimeline').classList.toggle('active', isTimeline);
+      document.getElementById('tabForm').classList.toggle('active', !isTimeline);
+      document.getElementById('panelTimeline').classList.toggle('hidden-mobile', !isTimeline);
+      document.getElementById('panelForm').classList.toggle('hidden-mobile', isTimeline);
+    }
+
+    document.getElementById('tabTimeline').addEventListener('click', () => switchMobileTab('timeline'));
+    document.getElementById('tabForm').addEventListener('click', () => switchMobileTab('form'));
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTimeline(loadLeaves());
+      });
+    });
+
+    document.getElementById('leaveFrom').addEventListener('change', () => {
+      const fromEl = document.getElementById('leaveFrom');
+      const toEl = document.getElementById('leaveTo');
+      if (fromEl.value && (!toEl.value || toEl.value < fromEl.value)) {
+        toEl.value = fromEl.value;
+      }
+      updateCalcPreview();
+    });
+
+    document.getElementById('leaveTo').addEventListener('change', updateCalcPreview);
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+    document.getElementById('leaveForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('leaveName').value.trim() || 'Personal Leave';
+      const from = document.getElementById('leaveFrom').value;
+      const to = document.getElementById('leaveTo').value;
+      if (!from || !to || to < from) return;
+
+      const leaves = loadLeaves();
+      if (editingId) {
+        const idx = leaves.findIndex(item => item.id === editingId);
+        if (idx !== -1) leaves[idx] = { id: editingId, name, from, to };
+      } else {
+        leaves.push({ id: `lv-${Date.now()}`, name, from, to });
+      }
+      saveLeaves(leaves);
+      resetForm();
+      refreshAll();
+    });
+
+    refreshAll();
+  </script>
+</body>
+</html>
